@@ -1,4 +1,4 @@
-package com.example.grabdrop
+package com.lenoisro.grabdrop
 
 import android.content.Context
 import android.net.Uri

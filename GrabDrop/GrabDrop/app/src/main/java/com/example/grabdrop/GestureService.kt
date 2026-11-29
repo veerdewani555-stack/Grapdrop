@@ -1,4 +1,4 @@
-package com.example.grabdrop
+package com.lenoisro.grabdrop
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -252,7 +252,7 @@ class GestureService : LifecycleService() {
             Hub.say("Blocked $device: turn on notifications so you can approve transfers"); return false
         }
         val id = UUID.randomUUID().toString()
-        val yes = "com.example.grabdrop.Y$id"; val no = "com.example.grabdrop.N$id"; val alw = "com.example.grabdrop.A$id"
+        val yes = "com.lenoisro.grabdrop.Y$id"; val no = "com.lenoisro.grabdrop.N$id"; val alw = "com.lenoisro.grabdrop.A$id"
         val latch = CountDownLatch(1); val ok = AtomicBoolean(false); val always = AtomicBoolean(false)
         val rcv = object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) { ok.set(i.action == yes || i.action == alw); always.set(i.action == alw); latch.countDown() }

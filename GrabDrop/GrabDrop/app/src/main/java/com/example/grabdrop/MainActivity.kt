@@ -1,6 +1,9 @@
-package com.example.grabdrop
+package com.lenoisro.grabdrop
 
 import android.Manifest
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.OvershootInterpolator
 import android.graphics.Bitmap
@@ -307,12 +310,23 @@ class MainActivity : ComponentActivity() {
         reveal.setOnClickListener { dismissReveal() }
 
         flash = View(this)
-        setContentView(FrameLayout(this).apply {
+        val root = FrameLayout(this).apply {
             addView(GridView(this@MainActivity), FrameLayout.LayoutParams(-1, -1))
             addView(ScrollView(this@MainActivity).apply { isVerticalScrollBarEnabled = false; addView(content) }, FrameLayout.LayoutParams(-1, -1))
             addView(flash, FrameLayout.LayoutParams(-1, -1))
             addView(reveal, FrameLayout.LayoutParams(-1, -1))
-        })
+        }
+        setContentView(root)
+        // Edge-to-edge: draw behind the system bars, and pad the content so nothing is hidden under them.
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false; isAppearanceLightNavigationBars = false
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            content.setPadding(px(16), bars.top + px(16), px(16), bars.bottom + px(24))
+            insets
+        }
         flash.alpha = 0f
 
         handleShare(intent)

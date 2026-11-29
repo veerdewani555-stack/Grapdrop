@@ -3,10 +3,10 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 android {
-    namespace = "com.example.grabdrop"
+    namespace = "com.lenoisro.grabdrop"
     compileSdk = 34
     defaultConfig {
-        applicationId = "com.example.grabdrop"
+        applicationId = "com.lenoisro.grabdrop"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
